@@ -1,0 +1,50 @@
+<!-- pages/index/index.wxml — 首页 -->
+<view class="container">
+  <!-- 后端状态卡片 -->
+  <view class="card">
+    <view class="card-title">后端服务状态</view>
+    <view wx:if="{{loading}}" class="placeholder-tip">检查中...</view>
+    <view wx:elif="{{healthStatus === 'healthy'}}">
+      <view class="status-row"><text class="label">状态：</text><text class="value success">{{healthStatus}}</text></view>
+      <view class="status-row"><text class="label">应用：</text><text class="value">{{healthApp}}</text></view>
+      <view class="status-row"><text class="label">版本：</text><text class="value">{{healthVersion}}</text></view>
+      <view class="status-row"><text class="label">环境：</text><text class="value">{{healthEnv}}</text></view>
+    </view>
+    <view wx:else class="placeholder-tip">{{healthStatus}}</view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="card">
+    <view class="card-title">功能入口</view>
+    <view class="grid">
+      <view class="grid-item" bindtap="navigateTo" data-url="/pages/todo/todo">
+        <view class="grid-icon">📋</view>
+        <view class="grid-label">我的待办</view>
+      </view>
+      <view class="grid-item" bindtap="navigateTo" data-url="/pages/development/development">
+        <view class="grid-icon">👟</view>
+        <view class="grid-label">开发款</view>
+      </view>
+      <view class="grid-item" bindtap="navigateTo" data-url="/pages/material-arrival/material-arrival">
+        <view class="grid-icon">📦</view>
+        <view class="grid-label">材料到货</view>
+      </view>
+      <view class="grid-item" bindtap="navigateTo" data-url="/pages/cutting-task/cutting-task">
+        <view class="grid-icon">✂️</view>
+        <view class="grid-label">裁断任务</view>
+      </view>
+      <view class="grid-item" bindtap="navigateTo" data-url="/pages/upper-task/upper-task">
+        <view class="grid-icon">🧵</view>
+        <view class="grid-label">面部任务</view>
+      </view>
+      <view class="grid-item" bindtap="navigateTo" data-url="/pages/bottom-task/bottom-task">
+        <view class="grid-icon">🔧</view>
+        <view class="grid-label">底部任务</view>
+      </view>
+      <view class="grid-item" bindtap="navigateTo" data-url="/pages/exceptions/exceptions">
+        <view class="grid-icon">⚠️</view>
+        <view class="grid-label">异常</view>
+      </view>
+    </view>
+  </view>
+</view>

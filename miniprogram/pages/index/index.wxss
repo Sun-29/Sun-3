@@ -1,0 +1,39 @@
+/* pages/index/index.wxss */
+.status-row {
+  display: flex;
+  padding: 4px 0;
+}
+.label {
+  color: #666;
+  width: 60px;
+}
+.value {
+  color: #333;
+}
+.success {
+  color: #67c23a;
+  font-weight: bold;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.grid-item {
+  width: calc(33.33% - 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+.grid-icon {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+.grid-label {
+  font-size: 13px;
+  color: #333;
+}

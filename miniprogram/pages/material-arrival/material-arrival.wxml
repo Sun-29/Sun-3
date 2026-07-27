@@ -1,0 +1,4 @@
+<!-- pages/material-arrival/material-arrival.wxml — 材料到货 -->
+<view class="container">
+  <view class="placeholder-tip">材料到货模块尚未实现，敬请期待</view>
+</view>

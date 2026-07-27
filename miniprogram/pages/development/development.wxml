@@ -1,0 +1,4 @@
+<!-- pages/development/development.wxml — 开发款 -->
+<view class="container">
+  <view class="placeholder-tip">开发款模块尚未实现，敬请期待</view>
+</view>

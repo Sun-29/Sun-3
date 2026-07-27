@@ -1,0 +1,4 @@
+<!-- pages/upper-task/upper-task.wxml — 面部任务 -->
+<view class="container">
+  <view class="placeholder-tip">面部任务模块尚未实现，敬请期待</view>
+</view>

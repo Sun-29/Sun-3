@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.env
+.venv/
+venv/
+.venv
+
+# Node
+node_modules/
+dist/
+.vite/
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Docker
+.docker/
+
+# Storage (local uploads)
+storage/uploads/
+
+# Coverage
+htmlcov/
+.coverage
+coverage.xml
+.nyc_output/
+
+# Logs
+*.log
+logs/
+
+# Miniprogram
+miniprogram/node_modules/
+miniprogram/miniprogram_npm/
+
+# Misc
+*.tmp
+*.bak

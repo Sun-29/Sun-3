@@ -1,0 +1,4 @@
+<!-- pages/bottom-task/bottom-task.wxml — 底部任务 -->
+<view class="container">
+  <view class="placeholder-tip">底部任务模块尚未实现，敬请期待</view>
+</view>

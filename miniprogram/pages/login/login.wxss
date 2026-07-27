@@ -1,0 +1,39 @@
+/* pages/login/login.wxss */
+.login-header {
+  text-align: center;
+  padding: 40px 0 20px;
+}
+.login-title {
+  font-size: 22px;
+  font-weight: bold;
+  display: block;
+}
+.login-subtitle {
+  font-size: 13px;
+  color: #999;
+  margin-top: 6px;
+  display: block;
+}
+.form-item {
+  margin-bottom: 16px;
+}
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #333;
+}
+.form-input {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.login-hint {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  margin-top: 12px;
+}

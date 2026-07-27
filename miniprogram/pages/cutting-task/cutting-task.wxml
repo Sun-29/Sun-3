@@ -1,0 +1,4 @@
+<!-- pages/cutting-task/cutting-task.wxml — 裁断任务 -->
+<view class="container">
+  <view class="placeholder-tip">裁断任务模块尚未实现，敬请期待</view>
+</view>
