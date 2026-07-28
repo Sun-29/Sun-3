@@ -29,4 +29,11 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 // Setup API interceptors
 setupAxiosInterceptors(router)
 
+// Restore session from localStorage
+import { useAuthStore } from './stores/auth'
+const authStore = useAuthStore()
+authStore.restoreSession().then(() => {
+  // Session restored or cleared — app is ready
+})
+
 app.mount('#app')

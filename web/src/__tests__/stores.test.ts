@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { useAppStore } from '@/stores'
+import { useAppStore, useAuthStore } from '@/stores'
 
 describe('useAppStore', () => {
   beforeEach(() => {
@@ -26,5 +26,31 @@ describe('useAppStore', () => {
     store.setLogout()
     expect(store.isLoggedIn).toBe(false)
     expect(store.username).toBe('')
+  })
+})
+
+describe('useAuthStore', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    localStorage.clear()
+  })
+
+  it('should have correct initial state', () => {
+    const store = useAuthStore()
+    expect(store.isAuthenticated).toBe(false)
+    expect(store.currentUser).toBeNull()
+    expect(store.accessToken).toBeNull()
+    expect(store.refreshToken).toBeNull()
+    expect(store.userRole).toBe('')
+    expect(store.userDisplayName).toBe('')
+  })
+
+  it('clearSession should reset all state', () => {
+    const store = useAuthStore()
+    store.clearSession()
+    expect(store.isAuthenticated).toBe(false)
+    expect(store.currentUser).toBeNull()
+    expect(store.accessToken).toBeNull()
+    expect(store.refreshToken).toBeNull()
   })
 })

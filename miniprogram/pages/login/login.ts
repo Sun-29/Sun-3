@@ -1,11 +1,18 @@
-// pages/login/login.ts — 登录占位页
-import { request, setToken } from '../../utils/api'
+// pages/login/login.ts — 正式登录页
+import { login, isLoggedIn } from '../../utils/auth'
 
 Page({
   data: {
     username: '',
     password: '',
     loading: false,
+  },
+
+  onLoad() {
+    // Already logged in → go to home
+    if (isLoggedIn()) {
+      wx.reLaunch({ url: '/pages/index/index' })
+    }
   },
 
   onUsernameInput(e: WechatMiniprogram.Input) {
@@ -19,7 +26,9 @@ Page({
   async handleLogin() {
     const { username, password, loading } = this.data
     if (loading) return
-    if (!username || !password) {
+
+    const trimmed = username.trim()
+    if (!trimmed || !password) {
       wx.showToast({ title: '请输入用户名和密码', icon: 'none' })
       return
     }
@@ -27,14 +36,7 @@ Page({
     this.setData({ loading: true })
 
     try {
-      const res = await request<{ access_token: string; token_type: string }>({
-        url: '/auth/login',
-        method: 'POST',
-        data: { username, password },
-        showLoading: false,
-        guardKey: 'login',
-      })
-      setToken(res.data.access_token)
+      await login(trimmed, password)
       wx.showToast({ title: '登录成功', icon: 'success' })
       setTimeout(() => {
         wx.reLaunch({ url: '/pages/index/index' })

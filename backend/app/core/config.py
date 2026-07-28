@@ -1,7 +1,6 @@
 """Application core configuration using Pydantic Settings."""
 
 from pathlib import Path
-from typing import Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -24,7 +23,13 @@ class Settings(BaseSettings):
 
     # Security
     SECRET_KEY: str = "change-me-to-a-random-secret-key-at-least-32-chars"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30  # 30 minutes
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 30  # 30 days
+    JWT_ALGORITHM: str = "HS256"
+
+    @property
+    def is_production(self) -> bool:
+        return self.APP_ENV.lower() == "production"
 
     # Database
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/shoeodm"

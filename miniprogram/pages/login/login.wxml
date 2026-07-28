@@ -1,8 +1,7 @@
-<!-- pages/login/login.wxml — 登录占位 -->
+<!-- pages/login/login.wxml — 正式登录 -->
 <view class="container">
   <view class="login-header">
     <text class="login-title">鞋类ODM协同系统</text>
-    <text class="login-subtitle">开发环境占位登录</text>
   </view>
 
   <view class="card">
@@ -13,6 +12,7 @@
         placeholder="请输入用户名"
         value="{{username}}"
         bindinput="onUsernameInput"
+        disabled="{{loading}}"
       />
     </view>
     <view class="form-item">
@@ -23,15 +23,13 @@
         placeholder="请输入密码"
         value="{{password}}"
         bindinput="onPasswordInput"
+        disabled="{{loading}}"
       />
     </view>
     <view class="form-item">
       <button class="btn-primary" bindtap="handleLogin" loading="{{loading}}" disabled="{{loading}}">
         登录
       </button>
-    </view>
-    <view class="login-hint">
-      <text>开发环境: admin / admin</text>
     </view>
   </view>
 </view>

@@ -15,6 +15,30 @@
   font-weight: bold;
 }
 
+/* User info bar */
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+.user-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.user-role {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+.logout-btn {
+  font-size: 12px;
+}
+
+/* Grid entries */
 .grid {
   display: flex;
   flex-wrap: wrap;

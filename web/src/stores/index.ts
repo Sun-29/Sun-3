@@ -22,3 +22,6 @@ export const useAppStore = defineStore('app', () => {
     setLogout,
   }
 })
+
+// Re-export auth store
+export { useAuthStore } from './auth'

@@ -1,6 +1,17 @@
 <!-- pages/index/index.wxml — 首页 -->
 <view class="container">
-  <!-- 后端状态卡片 -->
+  <!-- 用户信息 -->
+  <view wx:if="{{isLoggedIn}}" class="card">
+    <view class="user-row">
+      <view class="user-info">
+        <text class="user-name">{{userDisplayName}}</text>
+        <text class="user-role">{{userRoleLabel}}</text>
+      </view>
+      <button class="logout-btn" size="mini" bindtap="handleLogout">退出</button>
+    </view>
+  </view>
+
+  <!-- 后端状态 -->
   <view class="card">
     <view class="card-title">后端服务状态</view>
     <view wx:if="{{loading}}" class="placeholder-tip">检查中...</view>
@@ -13,38 +24,29 @@
     <view wx:else class="placeholder-tip">{{healthStatus}}</view>
   </view>
 
-  <!-- 功能入口 -->
-  <view class="card">
+  <!-- 功能入口（根据角色） -->
+  <view wx:if="{{isLoggedIn && entries.length > 0}}" class="card">
     <view class="card-title">功能入口</view>
     <view class="grid">
-      <view class="grid-item" bindtap="navigateTo" data-url="/pages/todo/todo">
-        <view class="grid-icon">📋</view>
-        <view class="grid-label">我的待办</view>
-      </view>
-      <view class="grid-item" bindtap="navigateTo" data-url="/pages/development/development">
-        <view class="grid-icon">👟</view>
-        <view class="grid-label">开发款</view>
-      </view>
-      <view class="grid-item" bindtap="navigateTo" data-url="/pages/material-arrival/material-arrival">
-        <view class="grid-icon">📦</view>
-        <view class="grid-label">材料到货</view>
-      </view>
-      <view class="grid-item" bindtap="navigateTo" data-url="/pages/cutting-task/cutting-task">
-        <view class="grid-icon">✂️</view>
-        <view class="grid-label">裁断任务</view>
-      </view>
-      <view class="grid-item" bindtap="navigateTo" data-url="/pages/upper-task/upper-task">
-        <view class="grid-icon">🧵</view>
-        <view class="grid-label">面部任务</view>
-      </view>
-      <view class="grid-item" bindtap="navigateTo" data-url="/pages/bottom-task/bottom-task">
-        <view class="grid-icon">🔧</view>
-        <view class="grid-label">底部任务</view>
-      </view>
-      <view class="grid-item" bindtap="navigateTo" data-url="/pages/exceptions/exceptions">
-        <view class="grid-icon">⚠️</view>
-        <view class="grid-label">异常</view>
+      <view
+        wx:for="{{entries}}"
+        wx:key="key"
+        class="grid-item"
+        bindtap="navigateTo"
+        data-url="{{item.url}}"
+      >
+        <view class="grid-icon">{{item.icon}}</view>
+        <view class="grid-label">{{item.label}}</view>
       </view>
     </view>
+  </view>
+
+  <!-- 未登录提示 -->
+  <view wx:if="{{!isLoggedIn}}" class="card">
+    <view class="card-title">欢迎</view>
+    <view class="placeholder-tip">
+      <text>请先登录</text>
+    </view>
+    <button class="btn-primary" bindtap="goToLogin">前往登录</button>
   </view>
 </view>

@@ -6,7 +6,7 @@ App<IAppOption>({
   },
 
   onLaunch() {
-    // Check stored token
+    // Restore session from storage
     const token = wx.getStorageSync('access_token')
     if (token) {
       this.globalData.token = token
