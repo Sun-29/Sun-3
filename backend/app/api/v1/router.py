@@ -8,6 +8,8 @@ from app.api.v1.customers import router as customers_router
 from app.api.v1.development_items import router as development_items_router
 from app.api.v1.health import router as health_router
 from app.api.v1.instruction_sheets import router as instruction_sheets_router
+from app.api.v1.materials import router as materials_router
+from app.api.v1.tasks import router as tasks_router
 from app.api.v1.users import router as users_router
 
 api_router = APIRouter()
@@ -19,3 +21,5 @@ api_router.include_router(audit_logs_router)
 api_router.include_router(customers_router)
 api_router.include_router(development_items_router)
 api_router.include_router(instruction_sheets_router)
+api_router.include_router(materials_router)
+api_router.include_router(tasks_router)
