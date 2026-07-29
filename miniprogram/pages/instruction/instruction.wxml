@@ -1,0 +1,41 @@
+<!-- pages/instruction/instruction.wxml -->
+<view class="container">
+  <scroll-view class="tab-bar" scroll-x enable-flex>
+    <view wx:for="{{tabs}}" wx:key="key" class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}" data-key="{{item.key}}" bindtap="onTabChange">{{item.label}}</view>
+  </scroll-view>
+
+  <view wx:if="{{items.length > 0}}" class="list">
+    <view wx:for="{{items}}" wx:key="id" class="card">
+      <view class="card-header">
+        <text class="no">{{item.instruction_no}}</text>
+        <text class="status status-{{item.status}}">{{item.status_label}}</text>
+      </view>
+      <view class="card-body">
+        <view class="row"><text class="label">款号</text><text class="value">{{item.display_style_no}}</text></view>
+        <view class="row"><text class="label">客户</text><text class="value">{{item.customer_name || '-'}}</text></view>
+        <view class="row"><text class="label">版本</text><text class="value">v{{item.current_version_number || '-'}} / 确认v{{item.confirmed_version_number || '-'}}</text></view>
+        <view class="row"><text class="label">数量</text><text class="value">{{item.total_quantity || '-'}}</text></view>
+      </view>
+      <view class="card-actions" wx:if="{{userRole === 'ADMIN' || userRole === 'MANAGEMENT'}}">
+        <button wx:if="{{item.status === 'IN_REVIEW'}}" class="btn-confirm" size="mini" data-id="{{item.id}}" bindtap="onConfirm">确认</button>
+        <button wx:if="{{item.status === 'IN_REVIEW'}}" class="btn-reject" size="mini" data-id="{{item.id}}" bindtap="onRejectTap">驳回</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty"><text>暂无指令单</text></view>
+  <view wx:if="{{loading}}" class="loading"><text>加载中...</text></view>
+  <view wx:if="{{!hasMore && items.length > 0}}" class="no-more"><text>已显示全部</text></view>
+
+  <!-- Reject modal -->
+  <view wx:if="{{showReject}}" class="modal-mask" bindtap="onCancelReject">
+    <view class="modal-sheet" catchtap="">
+      <view class="modal-title">驳回指令单</view>
+      <textarea class="modal-input" placeholder="请输入驳回意见" value="{{rejectComment}}" bindinput="onRejectCommentInput" maxlength="1000" />
+      <view class="modal-actions">
+        <button class="btn-cancel" size="mini" bindtap="onCancelReject">取消</button>
+        <button class="btn-submit" size="mini" bindtap="doReject" loading="{{rejectSubmitting}}">确认驳回</button>
+      </view>
+    </view>
+  </view>
+</view>

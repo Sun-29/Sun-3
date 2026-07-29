@@ -2,8 +2,7 @@
 
 import math
 import uuid
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timezone, timedelta
 
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import select
@@ -26,7 +25,7 @@ from app.schemas.development import (
 from app.services.development import DevelopmentService
 
 router = APIRouter(tags=["development"])
-BUSINESS_TIMEZONE = ZoneInfo("Asia/Shanghai")
+BUSINESS_TIMEZONE = timezone(timedelta(hours=8))  # Asia/Shanghai
 
 # Roles that can create/modify development items
 CAN_CREATE_ROLES = {UserRole.ADMIN, UserRole.BUSINESS}

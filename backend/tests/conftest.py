@@ -181,3 +181,15 @@ async def test_development_item(db_session, test_customer, admin_user) -> Develo
     db_session.add(item)
     await db_session.flush()
     return item
+
+
+@pytest.fixture
+async def management_user(db_session) -> tuple[User, str]:
+    """Create a MANAGEMENT test user."""
+    return await _create_test_user(db_session, "testmgr", UserRole.MANAGEMENT)
+
+
+@pytest.fixture
+async def cutting_user(db_session) -> tuple[User, str]:
+    """Create a CUTTING test user."""
+    return await _create_test_user(db_session, "testcut", UserRole.CUTTING)

@@ -9,7 +9,8 @@
     "pages/upper-task/upper-task",
     "pages/bottom-task/bottom-task",
     "pages/exceptions/exceptions",
-    "pages/development/detail/detail"
+    "pages/development/detail/detail",
+    "pages/instruction/instruction"
   ],
   "window": {
     "backgroundTextStyle": "light",
