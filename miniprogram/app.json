@@ -8,7 +8,8 @@
     "pages/cutting-task/cutting-task",
     "pages/upper-task/upper-task",
     "pages/bottom-task/bottom-task",
-    "pages/exceptions/exceptions"
+    "pages/exceptions/exceptions",
+    "pages/development/detail/detail"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -1,4 +1,67 @@
-<!-- pages/development/development.wxml — 开发款 -->
+<!-- pages/development/development.wxml — 开发款列表 -->
 <view class="container">
-  <view class="placeholder-tip">开发款模块尚未实现，敬请期待</view>
+  <!-- Status Tabs -->
+  <scroll-view class="tab-bar" scroll-x enable-flex>
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTabChange"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- Item List -->
+  <view wx:if="{{items.length > 0}}" class="list">
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      class="dev-card"
+      data-id="{{item.id}}"
+      bindtap="onItemTap"
+    >
+      <view class="card-header">
+        <text class="style-no">{{item.display_style_no}}</text>
+        <text class="status-tag status-{{item.status}}">{{item.status_label}}</text>
+      </view>
+      <view class="card-body">
+        <view class="info-row" wx:if="{{item.customer_name}}">
+          <text class="label">客户</text>
+          <text class="value">{{item.customer_name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">内部款号</text>
+          <text class="value">{{item.internal_style_no}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.target_date}}">
+          <text class="label">目标日期</text>
+          <text class="value">{{item.target_date}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.owner_display_name}}">
+          <text class="label">负责人</text>
+          <text class="value">{{item.owner_display_name}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.is_blocked}}" class="card-footer blocked">
+        <text>⚠ {{item.blocked_reason}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view wx:elif="{{!loading}}" class="empty">
+    <text>暂无开发款数据</text>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-tip">
+    <text>加载中...</text>
+  </view>
+
+  <!-- No more -->
+  <view wx:if="{{!hasMore && items.length > 0}}" class="no-more">
+    <text>— 已显示全部 —</text>
+  </view>
 </view>

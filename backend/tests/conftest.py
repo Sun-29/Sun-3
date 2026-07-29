@@ -1,6 +1,7 @@
 """Pytest fixtures and configuration for backend tests."""
 
 import uuid
+from datetime import datetime, timezone
 from typing import AsyncGenerator
 
 import pytest
@@ -13,7 +14,8 @@ from app.core.security import hash_password
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
-from app.models import User
+from app.models import Customer, DevelopmentItem, User
+from app.models.development_item import DevelopmentStatus
 from app.models.user import UserRole
 
 # ============ Database fixtures ============
@@ -127,3 +129,55 @@ async def business_user(db_session) -> tuple[User, str]:
 async def inactive_user(db_session) -> tuple[User, str]:
     """Create an inactive user."""
     return await _create_test_user(db_session, "inactive", UserRole.BUSINESS, is_active=False)
+
+
+# ============ Customer fixtures ============
+
+
+@pytest.fixture
+async def test_customer(db_session, admin_user) -> Customer:
+    """Create a test customer owned by admin."""
+    admin, _ = admin_user
+    customer = Customer(
+        id=uuid.uuid4(),
+        customer_code="TESTCUST",
+        name="Test Customer Ltd",
+        short_name="TCL",
+        country_region="USA",
+        contact_name="John Doe",
+        contact_email="john@testcust.com",
+        contact_phone="+1-555-0100",
+        communication_notes="Test notes",
+        owner_user_id=admin.id,
+        is_active=True,
+        created_by=admin.id,
+    )
+    db_session.add(customer)
+    await db_session.flush()
+    return customer
+
+
+@pytest.fixture
+async def test_development_item(db_session, test_customer, admin_user) -> DevelopmentItem:
+    """Create a test development item."""
+    admin, _ = admin_user
+    item = DevelopmentItem(
+        id=uuid.uuid4(),
+        customer_id=test_customer.id,
+        internal_style_no="DEV-001",
+        customer_style_no="CUST-STYLE-001",
+        product_name="Test Pump",
+        product_category="Pumps",
+        season="2026SS",
+        color_description="Black/White",
+        sample_quantity=2,
+        requirements_summary="Test requirements",
+        source_received_at=datetime.now(timezone.utc),
+        target_date=datetime(2026, 12, 31, tzinfo=timezone.utc),
+        owner_user_id=admin.id,
+        status=DevelopmentStatus.DRAFT,
+        created_by=admin.id,
+    )
+    db_session.add(item)
+    await db_session.flush()
+    return item

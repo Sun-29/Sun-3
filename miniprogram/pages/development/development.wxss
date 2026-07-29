@@ -1,1 +1,130 @@
 /* pages/development/development.wxss */
+
+.container {
+  padding: 0;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* Status Tabs */
+.tab-bar {
+  display: flex;
+  white-space: nowrap;
+  background: #fff;
+  padding: 12px 16px;
+  border-bottom: 1rpx solid #e8e8e8;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-right: 8px;
+  border-radius: 16px;
+  font-size: 28rpx;
+  color: #666;
+  background: #f0f0f0;
+}
+
+.tab-active {
+  background: #409EFF;
+  color: #fff;
+}
+
+/* Cards */
+.list {
+  padding: 12px 16px;
+}
+
+.dev-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.style-no {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #303133;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+
+.status-DRAFT {
+  background: #e8e8e8;
+  color: #909399;
+}
+
+.status-PENDING_CONFIRMATION {
+  background: #fdf6ec;
+  color: #e6a23c;
+}
+
+.status-READY_FOR_INSTRUCTION {
+  background: #f0f9eb;
+  color: #67c23a;
+}
+
+.status-ON_HOLD {
+  background: #fef0f0;
+  color: #f56c6c;
+}
+
+.status-CANCELLED {
+  background: #e8e8e8;
+  color: #c0c4cc;
+}
+
+.card-body {
+  padding: 8px 0;
+}
+
+.info-row {
+  display: flex;
+  padding: 4px 0;
+  font-size: 26rpx;
+}
+
+.label {
+  color: #909399;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  color: #606266;
+}
+
+.card-footer {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 24rpx;
+}
+
+.blocked {
+  background: #fef0f0;
+  color: #e6a23c;
+}
+
+/* Empty / Loading / No more */
+.empty,
+.loading-tip,
+.no-more {
+  text-align: center;
+  padding: 60px 0;
+  font-size: 28rpx;
+  color: #909399;
+}

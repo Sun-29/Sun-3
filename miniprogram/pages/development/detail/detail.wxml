@@ -1,0 +1,121 @@
+<!-- pages/development/detail/detail.wxml — 开发款详情 -->
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{item}}" class="detail">
+    <!-- Header -->
+    <view class="header">
+      <view class="style-no">{{item.display_style_no}}</view>
+      <view class="status-tag status-{{item.status}}">{{item.status_label}}</view>
+    </view>
+
+    <!-- Basic Info -->
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      <view class="info-row">
+        <text class="label">客户</text>
+        <text class="value">{{item.customer_name || '-'}} ({{item.customer_code || '-'}})</text>
+      </view>
+      <view class="info-row">
+        <text class="label">内部款号</text>
+        <text class="value">{{item.internal_style_no}}</text>
+      </view>
+      <view class="info-row" wx:if="{{item.customer_style_no}}">
+        <text class="label">客户款号</text>
+        <text class="value">{{item.customer_style_no}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">产品名称</text>
+        <text class="value">{{item.product_name || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">产品类别</text>
+        <text class="value">{{item.product_category || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">开发季</text>
+        <text class="value">{{item.season || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">颜色说明</text>
+        <text class="value">{{item.color_description || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">样品数量</text>
+        <text class="value">{{item.sample_quantity}}</text>
+      </view>
+    </view>
+
+    <!-- Dates -->
+    <view class="section">
+      <view class="section-title">时间</view>
+      <view class="info-row">
+        <text class="label">目标日期</text>
+        <text class="value">{{item.target_date || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">收到资料</text>
+        <text class="value">{{item.source_received_at || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">负责人</text>
+        <text class="value">{{item.owner_display_name || '-'}}</text>
+      </view>
+    </view>
+
+    <!-- Blocked Reason -->
+    <view wx:if="{{item.is_blocked}}" class="section blocked-section">
+      <view class="section-title">阻塞原因</view>
+      <text class="blocked-text">{{item.blocked_reason}}</text>
+    </view>
+
+    <!-- Requirements -->
+    <view wx:if="{{item.requirements_summary}}" class="section">
+      <view class="section-title">客户要求</view>
+      <text class="text-content">{{item.requirements_summary}}</text>
+    </view>
+
+    <!-- Sources -->
+    <view class="section">
+      <view class="section-title">来源资料 ({{sources.length}})</view>
+      <view wx:if="{{sources.length > 0}}">
+        <view wx:for="{{sources}}" wx:key="id" class="source-item">
+          <view class="source-type">{{item.source_type}}</view>
+          <view wx:if="{{item.original_filename}}" class="source-name">{{item.original_filename}}</view>
+          <view wx:if="{{item.external_reference}}" class="source-ref">{{item.external_reference}}</view>
+        </view>
+      </view>
+      <view wx:else class="empty-hint">暂无来源资料</view>
+    </view>
+
+    <!-- Status Operation (BUSINESS only) -->
+    <view wx:if="{{canOperate && transitions.length > 0}}" class="action-bar">
+      <button class="action-btn" bindtap="onStatusTap" loading="{{statusSubmitting}}">
+        变更状态
+      </button>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty">
+    <text>加载失败，请返回重试</text>
+  </view>
+
+  <!-- Status Picker Modal -->
+  <view wx:if="{{showStatusPicker}}" class="picker-mask" bindtap="onCancelPicker">
+    <view class="picker-sheet" catchtap="">
+      <view class="picker-title">选择新状态</view>
+      <view
+        wx:for="{{statusOptions}}"
+        wx:key="value"
+        class="picker-option"
+        data-status="{{item.value}}"
+        bindtap="onStatusSelect"
+      >
+        {{item.label}}
+      </view>
+      <view class="picker-cancel" bindtap="onCancelPicker">取消</view>
+    </view>
+  </view>
+</view>

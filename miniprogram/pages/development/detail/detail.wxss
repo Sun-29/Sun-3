@@ -1,0 +1,179 @@
+/* pages/development/detail/detail.wxss */
+
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: 100px 0;
+  font-size: 28rpx;
+  color: #909399;
+}
+
+/* Header */
+.header {
+  background: #fff;
+  padding: 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #e8e8e8;
+}
+
+.style-no {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #303133;
+}
+
+.status-tag {
+  font-size: 24rpx;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.status-DRAFT { background: #e8e8e8; color: #909399; }
+.status-PENDING_CONFIRMATION { background: #fdf6ec; color: #e6a23c; }
+.status-READY_FOR_INSTRUCTION { background: #f0f9eb; color: #67c23a; }
+.status-ON_HOLD { background: #fef0f0; color: #f56c6c; }
+.status-CANCELLED { background: #e8e8e8; color: #c0c4cc; }
+
+/* Sections */
+.section {
+  background: #fff;
+  margin: 12px 0;
+  padding: 16px;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #303133;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-row {
+  display: flex;
+  padding: 6px 0;
+  font-size: 26rpx;
+}
+
+.label {
+  color: #909399;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  color: #606266;
+}
+
+.text-content {
+  font-size: 26rpx;
+  color: #606266;
+  line-height: 1.6;
+}
+
+/* Blocked */
+.blocked-section {
+  background: #fef0f0;
+}
+
+.blocked-text {
+  font-size: 26rpx;
+  color: #e6a23c;
+}
+
+/* Sources */
+.source-item {
+  padding: 10px 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.source-type {
+  font-size: 24rpx;
+  color: #409EFF;
+  margin-bottom: 4px;
+}
+
+.source-name {
+  font-size: 26rpx;
+  color: #303133;
+}
+
+.source-ref {
+  font-size: 24rpx;
+  color: #909399;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #c0c4cc;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* Action Bar */
+.action-bar {
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.action-btn {
+  background: #409EFF;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 30rpx;
+  padding: 12px;
+}
+
+/* Status Picker */
+.picker-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.picker-sheet {
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  padding: 20px 16px;
+}
+
+.picker-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 16px;
+  color: #303133;
+}
+
+.picker-option {
+  padding: 16px;
+  text-align: center;
+  font-size: 30rpx;
+  color: #409EFF;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.picker-cancel {
+  padding: 16px;
+  text-align: center;
+  font-size: 30rpx;
+  color: #909399;
+  border-top: 1rpx solid #f0f0f0;
+  margin-top: 8px;
+}
